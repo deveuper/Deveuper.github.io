@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 368" role="img" aria-label="A task branches to two roles and returns for review">
+  <rect width="640" height="368" fill="#17213a"/>
+  <path stroke="#23314f" d="M0 44h640M0 84h640M0 124h640M0 164h640M0 204h640M0 244h640M0 284h640M0 324h640M60 0v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368m40-368v368"/>
+  <path fill="none" stroke="#819af2" stroke-width="3" d="M174 184h34c16 0 24-8 24-24v-35c0-16 8-24 24-24h10m-92 83h34c16 0 24 8 24 24v35c0 16 8 24 24 24h10m128-166h10c16 0 24 8 24 24v35c0 16 8 24 24 24h24m-82 83h10c16 0 24-8 24-24v-35c0-16 8-24 24-24h24"/>
+  <g fill="#253456" stroke="#7f96e8" stroke-width="1.5">
+    <rect x="50" y="149" width="124" height="70" rx="13"/>
+    <rect x="266" y="67" width="128" height="68" rx="13"/>
+    <rect x="266" y="233" width="128" height="68" rx="13"/>
+    <rect x="476" y="149" width="114" height="70" rx="13"/>
+  </g>
+  <g fill="none" stroke="#cfdbff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="m70 180 6 6-6 6m11 0h12m12-13h45m-45 12h33"/>
+    <path d="m284 95 6 6-6 6m11 0h9m15-12h53m-53 12h37"/>
+    <path d="M284 261h18m-18 12h12m23-12h53m-53 12h31"/>
+    <path d="m496 184 5 5 8-10m14 0h45m-45 12h28"/>
+  </g>
+</svg>

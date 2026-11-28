@@ -78,11 +78,18 @@
     updatePreviewLabel();
     document.querySelector(".workspace-preview")?.setAttribute("aria-label", copy.previewAria);
     const credits = document.body.dataset.page === "credits";
-    document.title = `${credits ? copy.creditsTitle : copy.title} · Pi Deve Agent`;
+    document.title = `${credits ? copy.creditsTitle : copy.title} · 天启`;
     document.querySelector('meta[name="description"]').content = credits ? copy.creditsIntro : copy.description;
     for (const download of document.querySelectorAll("[data-download]")) download.textContent = downloadUrl ? copy.downloadAction : copy.secondary;
     const state = document.querySelector("#download-state");
     if (state) { state.hidden = Boolean(downloadUrl); state.textContent = downloadUrl ? "" : copy.pendingDownload; }
+    const chinese = item.code.startsWith("zh");
+    const communityTitle = document.querySelector("[data-community-title]");
+    const communityNote = document.querySelector("[data-community-note]");
+    if (communityTitle) communityTitle.textContent = chinese ? "开源与反馈" : "Source and feedback";
+    if (communityNote) communityNote.textContent = chinese
+      ? "公开页面和下载可直接查看。Star、发 Issue 或提交 PR 时需要登录 GitHub。"
+      : "Browse public pages and downloads freely. Sign in to GitHub to star, open an issue, or submit a pull request.";
     syncLinks();
   }
   function setTheme(value) {
@@ -139,6 +146,13 @@
   for (const download of document.querySelectorAll("[data-download]")) download.href = downloadUrl || releasePage;
   const repositoryUrl = publishedUrl(product.repositoryUrl);
   if (repositoryUrl) for (const link of document.querySelectorAll("[data-repository]")) link.href = repositoryUrl;
+  const sourceRepositoryUrl = publishedUrl(product.sourceRepositoryUrl);
+  if (sourceRepositoryUrl) for (const link of document.querySelectorAll("[data-source-public]")) {
+    link.href = sourceRepositoryUrl;
+    link.hidden = false;
+  }
+  const issuesUrl = publishedUrl(product.issuesUrl);
+  if (issuesUrl) for (const link of document.querySelectorAll("[data-issues]")) link.href = issuesUrl;
   picker.addEventListener("change", () => {
     setLanguage(languages.find((item) => item.code === picker.value) || languages[0]);
     updateAddress();
