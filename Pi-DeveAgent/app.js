@@ -13,29 +13,31 @@
   let language = languages.find((item) => item.code === params.get("lang")) || languages[0];
   let theme = params.get("theme") === "midnight" ? "dark" : themes.includes(params.get("theme")) ? params.get("theme") : "white";
   const sources = [
-    ["Pi", "earendil-works/pi", "main"],
-    ["PiDeck / Pi Desk", "ayuayue/PiDeck", "main"],
-    ["Pi Agent Desktop · Chasen-Liao", "Chasen-Liao/pi-agent-desktop", "main"],
-    ["Pi Agent Desktop · DLYZZT", "DLYZZT/pi-desktop", "main"],
-    ["PI-Desktop", "vastsa/PI-Desktop", "main"],
-    ["Pi Desktop", "rubengarciajr/pi-desktop", null],
-    ["Hermes Agent", "NousResearch/hermes-agent", "main"],
-    ["DeepSeek Harness / DSH", "deepseek-ai/deepseek-harness", "master"]
+    ["Pi Agent", "earendil-works/pi", ["main", "stable"], "原始 Pi 核心。使用官方 CLI、RPC 和插件机制，并参考它们的源码与用法。", "Original Pi runtime. We use and study its CLI, RPC and extension system."],
+    ["PiDeck", "ayuayue/PiDeck", ["main", "dev", "nsgo"], "桌面壳的源码基础。对照开发分支的会话、终端、扩展流程与操作。", "Source base for the desktop shell. We review session, terminal and extension workflows across its branches."],
+    ["Pi Agent Desktop", "Chasen-Liao/pi-agent-desktop", ["main"], "对照源码与使用方式，参考供应商用量与桌面交互。", "Code and workflow reference for provider usage and desktop interactions."],
+    ["PI-Desktop", "vastsa/PI-Desktop", ["main"], "参考文件预览、插件面板和项目会话管理。", "Code and workflow reference for file previews, plug-in panels and project sessions."],
+    ["pi-desktop", "DLYZZT/pi-desktop", ["main"], "参考 Windows 安装、终端交互和文件预览。", "Code and workflow reference for Windows packaging, terminal interaction and file previews."],
+    ["Hermes Agent", "NousResearch/hermes-agent", ["main"], "参考技能和模型管理的源码与使用方式。", "Code and workflow reference for skills and model management."],
+    ["T3 Code", "pingdotgg/t3code", ["main"], "参考独立 Agent 适配器、会话切换与上下文交接。", "Code and workflow reference for agent adapters, session switching and context handoffs."],
+    ["Pi-boss", "skyfallsin/pi-boss", ["main"], "参考 Pi TUI 与 tmux 的任务委派和接力方式。", "Code and workflow reference for delegation through the Pi TUI and tmux."]
   ];
-  const sourceRoot = document.querySelector("#sources");
-  if (sourceRoot) {
-    for (const [name, repository, branch] of sources) {
-      const card = document.createElement("article");
+  for (const sourceRoot of document.querySelectorAll("[data-upstream-list]")) {
+    for (const [name, repository, branches, chinese, english] of sources) {
+      const card = document.createElement("li");
       card.className = "source-card";
-      const heading = document.createElement("h2");
+      const heading = document.createElement("h3");
       heading.textContent = name;
-      card.append(heading);
-      const links = [["sourceLabel", `https://github.com/${repository}`]];
-      if (branch) links.push(["licenseLabel", `https://github.com/${repository}/blob/${branch}/LICENSE`]);
-      for (const [key, url] of links) {
+      const description = document.createElement("p");
+      description.dataset.sourceChinese = chinese;
+      description.dataset.sourceEnglish = english;
+      card.append(heading, description);
+      const repo = `https://github.com/${repository}`;
+      for (const [label, url] of [["sourceLabel", repo], ...branches.map(branch => [branch, `${repo}/tree/${branch}`])]) {
         const link = document.createElement("a");
         link.href = url;
-        link.dataset.i18n = key;
+        if (label === "sourceLabel") link.dataset.i18n = label;
+        else link.textContent = label;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         card.append(link);
@@ -78,12 +80,15 @@
     updatePreviewLabel();
     document.querySelector(".workspace-preview")?.setAttribute("aria-label", copy.previewAria);
     const credits = document.body.dataset.page === "credits";
-    document.title = `${credits ? copy.creditsTitle : copy.title} · 天启`;
+    document.title = `${credits ? copy.creditsTitle : copy.title} · 派天启`;
     document.querySelector('meta[name="description"]').content = credits ? copy.creditsIntro : copy.description;
     for (const download of document.querySelectorAll("[data-download]")) download.textContent = downloadUrl ? copy.downloadAction : copy.secondary;
     const state = document.querySelector("#download-state");
     if (state) { state.hidden = Boolean(downloadUrl); state.textContent = downloadUrl ? "" : copy.pendingDownload; }
     const chinese = item.code.startsWith("zh");
+    for (const description of document.querySelectorAll("[data-source-chinese]")) {
+      description.textContent = chinese ? description.dataset.sourceChinese : description.dataset.sourceEnglish;
+    }
     const communityTitle = document.querySelector("[data-community-title]");
     const communityNote = document.querySelector("[data-community-note]");
     if (communityTitle) communityTitle.textContent = chinese ? "开源与反馈" : "Source and feedback";

@@ -144,3 +144,10 @@ figure{margin:0;min-width:0}figure img{display:block;height:auto}figure img:not(
   [data-tianqi-site] .hero .actions { margin-top: 20px; }
   [data-tianqi-site] .hero-screen > img { max-height: none; object-fit: contain; }
 }
+
+.upstream-section { padding-block: 8px 72px; }
+.upstream-section > p { max-width: 62ch; color: var(--muted); }
+.upstream-list { margin: 26px 0; padding: 0; list-style: none; }
+.upstream-list h3 { margin-top: 0; }
+.upstream-list p { color: var(--muted); font-size: 14px; }
+.upstream-list a { display: inline-block; }
