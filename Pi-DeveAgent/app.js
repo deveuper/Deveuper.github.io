@@ -146,7 +146,9 @@
   if (localReleases) localReleases.hidden = !(location.protocol === "file:" && product.localReleaseAvailable === true);
   // Only an explicitly audited public release becomes a direct download.
   const proposedDownload = publishedUrl(product.downloadUrl);
-  const downloadUrl = proposedDownload && product.publicDownloadVerified === true && new URL(proposedDownload).hostname === "github.com" && new URL(proposedDownload).pathname.startsWith("/deveuper/Deveuper.github.io/releases/download/") ? proposedDownload : undefined;
+  const downloadUrl = proposedDownload && product.publicDownloadVerified === true
+    && /^https:\/\/github\.com\/deveuper\/(?:Tianqi|Deveuper\.github\.io)\/releases\/download\//.test(proposedDownload)
+    ? proposedDownload : undefined;
   const releasePage = publishedUrl(product.releasesUrl) || "https://github.com/deveuper/Deveuper.github.io/releases";
   for (const download of document.querySelectorAll("[data-download]")) download.href = downloadUrl || releasePage;
   const repositoryUrl = publishedUrl(product.repositoryUrl);

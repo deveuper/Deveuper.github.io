@@ -4,7 +4,7 @@
 
 ## 派天启
 
-[打开产品主页](https://deveuper.github.io/Pi-DeveAgent/) · [下载安装包](https://github.com/deveuper/Deveuper.github.io/releases/tag/pi-deveagent-v1.0.31) · [开源代码](https://github.com/deveuper/Tianqi)
+[打开产品主页](https://deveuper.github.io/Pi-DeveAgent/) · [下载安装包](https://github.com/deveuper/Tianqi/releases/tag/v1.0.31) · [开源代码](https://github.com/deveuper/Tianqi)
 
 独立的 Pi 桌面工作台，支持多模型协作、本地模型、语音输入、Skill、插件和 MCP。
 
