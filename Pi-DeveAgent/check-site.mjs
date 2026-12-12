@@ -38,7 +38,7 @@ assert.equal([...html.matchAll(/<article><span class="feature-symbol"/g)].length
 for (const key of ["computerTitle", "memoryTitle", "localTitle", "lightweightTitle", "coreBody", "workbenchBody", "ecosystemBody"]) assert.ok(html.includes(`data-i18n="${key}"`));
 vm.runInNewContext(read("product.js"), sandbox);
 const product = sandbox.window.PI_DEVEAGENT_PRODUCT;
-const version = "1.0.34";
+const version = "1.0.35";
 const assets = `https://github.com/deveuper/Tianqi/releases/download/v${version}/Pai-Tianqi-${version}-win-x64`;
 assert.equal(product.downloadUrl, assets + "-Setup.exe");
 assert.equal(product.portableUrl, assets + ".zip");
@@ -55,12 +55,17 @@ for (const id of ["release", "download", "setup-hash", "portable-link", "portabl
 }
 assert.ok(html.indexOf('id="upstream"') > html.indexOf('id="download"'));
 const notes = [...html.matchAll(/href="((?:\.\.\/release-notes\/|releases\/)[\w.-]+)\.html"/g)];
-assert.ok(notes.length >= 8);
+assert.ok(notes.length >= 9);
+assert.ok(notes.some(([, note]) => note.endsWith("pai-tianqi-1.0.34")));
 assert.ok(notes.some(([, note]) => note.endsWith("pai-tianqi-1.0.33")));
 assert.ok(notes[0][1].endsWith("pai-tianqi-" + version));
 const currentNotes = read(notes[0][1] + ".md");
-for (const term of ["尚未检测", "Gemini", "max_completion_tokens", "input_token_limit", "output_token_limit", "已跳过", "未签名"]) {
+for (const term of ["工具计数与环境切换", "调用次数", "WSL", "未复现自动跳到底部", "Gemini", "尚未检测", "已跳过", "未签名"]) {
   assert.ok(currentNotes.includes(term), term);
+}
+const priorNotes = read("../release-notes/pai-tianqi-1.0.34.md");
+for (const field of ["max_completion_tokens", "input_token_limit", "output_token_limit"]) {
+  assert.ok(priorNotes.includes(field), field);
 }
 for (const [, note] of notes) assert.ok(read(note + ".md").length, note);
 const { announcements } = JSON.parse(read("announcements.json"));
@@ -69,6 +74,14 @@ assert.ok(announcements[0].body.includes("https://github.com/deveuper/Tianqi/rel
 assert.ok(announcements[0].body.includes("未签名"));
 assert.ok(announcements.some(entry => entry.id === "deve-release-1-0-32"));
 assert.ok(announcements.some(entry => entry.id === "deve-release-1-0-33"));
+assert.equal(announcements[1].id, "deve-release-1-0-34");
+for (const text of [html, currentNotes, announcements[0].body]) {
+  for (const term of ["受管 Windows 版", "拒绝保存", "清空旧值", "切换 WSL 环境", "支持自定义路径的非受管版"]) {
+    assert.ok(text.includes(term), term);
+  }
+}
+assert.ok(html.includes("Managed Windows builds") && html.includes("unmanaged builds that support custom paths"));
+assert.ok(currentNotes.startsWith("# " + announcements[0].title));
 assert.ok(Date.parse(announcements[0].publishedAt) < Date.parse(announcements[0].effectiveUntil));
 assert.equal(new Set(announcements.map(entry => entry.id)).size, announcements.length);
 console.log(`Website checks passed for ${version}: 15 languages, 12 previews, 8 capabilities, ${notes.length} release notes, package URLs, credits and announcements.`);

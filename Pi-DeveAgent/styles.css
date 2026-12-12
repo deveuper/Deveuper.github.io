@@ -327,6 +327,7 @@ body:has(#boss-dialog[open]) { overflow: hidden; }
   overflow-wrap: anywhere;
 }
 .release-head .eyebrow { margin-bottom: 10px; }
+.release-head .release-subtitle { margin: -4px 0 12px; color: var(--text); font-size: 18px; font-weight: 600; }
 .release-head .release-timing { margin: 14px 0 5px; max-width: 46ch; font-size: 13px; color: var(--muted); }
 .release-head a { display: inline-block; margin-inline-end: 14px; padding-block: 5px; font-size: 14px; }
 .release-log, .past-notes { margin: 0; color: var(--muted); }

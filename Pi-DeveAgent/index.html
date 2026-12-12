@@ -14,7 +14,7 @@
   document.head.append(preload);
 })();
 </script>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.0.34"><script src="product.js?v=1.0.34" defer></script><script src="locales.js?v=1.0.34" defer></script><script src="app.js?v=1.0.34" defer></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1.0.35"><script src="product.js?v=1.0.35" defer></script><script src="locales.js?v=1.0.35" defer></script><script src="app.js?v=1.0.35" defer></script>
 </head>
 <body data-tianqi-site>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
 <main id="main">
 <section class="hero wrap"><div class="hero-copy"><p class="eyebrow" data-i18n="kicker">官方 Pi 核心 · 独立工作台</p><h1 data-i18n="title">Pi 核心独立运行，工作台随你扩展。</h1><p class="lead" data-i18n="description">官方 Pi 单独运行与更新，派天启在上层连接模型、会话与工具，沿用 Pi 的标准第三方扩展加载方式。</p><div class="actions"><a id="hero-download" class="button primary" href="#download" data-download data-i18n="downloadAction">直接下载 ↓</a><a class="button secondary" href="#boss" data-i18n="bossExplore">探索 Boss 协作 ↓</a><a class="button secondary" data-repository href="https://github.com/deveuper/Tianqi">GitHub ↗</a></div><div class="platform-note">
   <p>Windows x64 · <strong data-i18n="unsigned">未签名</strong> · <a href="#download">ZIP / SHA-256</a></p>
-  <a href="#release"><bdi>1.0.34</bdi> <span data-i18n="releaseNotes">更新说明</span> ↓</a>
+  <a href="#release"><bdi>1.0.35</bdi> <span data-i18n="releaseNotes">更新说明</span> ↓</a>
 </div><p class="language-note" data-i18n="note">本页面提供 15 种语言。软件目前仅支持简体中文与英文。</p></div><figure class="hero-screen"><div class="screen-heading"><span><img src="icon.svg" width="18" height="18" alt="">派天启</span><span data-i18n="actualTitle">看看真实界面</span></div><script>
 // Reuse the head preload; keep the ordinary no-JS screenshot below.
 (() => {
@@ -123,28 +123,30 @@
 <section class="wrap release-section" id="release" aria-labelledby="release-heading">
   <div class="release-head">
     <p class="eyebrow">Windows x64 · Pi 1.7.0</p>
-    <h2 id="release-heading"><bdi>1.0.34</bdi> <span data-i18n="releaseNotes">更新说明</span></h2>
-    <a href="../release-notes/pai-tianqi-1.0.34.html" data-source-english="Full notes (中文) ↗">完整说明与安装步骤 ↗</a>
-    <a href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.34">GitHub Release ↗</a>
-    <a href="https://github.com/deveuper/Tianqi/tree/v1.0.34" data-i18n="sourceLabel">源代码 ↗</a>
+    <h2 id="release-heading"><bdi>1.0.35</bdi> <span data-i18n="releaseNotes">更新说明</span></h2>
+    <p class="release-subtitle" data-source-english="Tool counts and environment switching">工具计数与环境切换</p>
+    <a href="../release-notes/pai-tianqi-1.0.35.html" data-source-english="Full notes (中文) ↗">完整说明与安装步骤 ↗</a>
+    <a href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.35">GitHub Release ↗</a>
+    <a href="https://github.com/deveuper/Tianqi/tree/v1.0.35" data-i18n="sourceLabel">源代码 ↗</a>
     <p class="release-timing" data-source-english="Upstream sampling covers activity before 23:30 on 12 December 2026, Beijing time. See GitHub Release for the publication time.">上游采样截至北京时间 2026 年 12 月 12 日 23:30 前，实际发布时间以 GitHub Release 为准。</p>
     <a href="references.html#review" data-page-link="references.html#review" data-i18n="reviewTitle">派天启待审核的方案</a>
   </div>
   <div>
     <dl class="release-log">
-      <dt data-source-english="Pi status">环境检测</dt>
-      <dd data-source-english="With no cached check, default managed installs show the Pi version and “Not checked”. Run the environment check in Settings → Updates. A version alone cannot confirm CLI installation or trigger an upgrade.">默认受管安装缺少检测缓存时，显示 Pi 核心版本和“尚未检测”。可在「设置 → 更新」一键检测环境。显示版本不会把 CLI 标为已安装，也不会自动升级。</dd>
-      <dt data-source-english="Exit">退出等待</dt>
-      <dd data-source-english="Managed resource checks use a dedicated network session and are cancelled on exit. Tested with simulated slow name resolution. Other delays may still occur.">受管资源通过独立网络会话比对上游，退出时会取消只读检查。已用模拟慢解析验证，其他原因造成的退出延迟仍可能发生。</dd>
-      <dt data-source-english="Usage">用量刷新</dt>
-      <dd data-source-english="Enable auto-refresh and keep the usage panel open to continue polling after the first refresh. A zero interval disables polling. Failed requests do not trigger rapid retries.">修复自动刷新一次后停止的问题。启用自动刷新并打开用量面板后，按设定间隔持续查询。间隔为 0 时不轮询，失败后不会连续快速重试。</dd>
-      <dt data-source-english="Models">模型导入</dt>
-      <dd data-source-english="Imports recognize more token limit fields and skip invalid values to find valid ones. Gemini input and output limits are preserved separately when both are declared.">导入模型时新增识别多种输入和输出上限字段，遇到异常值会继续查找有效值。Gemini 单独声明的输入与输出上限会分别保留。</dd>
-      <dt data-source-english="Tasks">定时任务</dt>
-      <dd data-source-english="Manual runs now distinguish queued tasks from skipped ones. A queued task has yet to finish. Repeated clicks are blocked while an action is pending.">手动运行后会提示任务已排队或已跳过。排队表示请求已受理，执行结果请查看任务记录。操作处理中会防止重复点击。</dd>
+      <dt data-source-english="Tool calls">工具计数</dt>
+      <dd data-source-english="Collapsed history now shows the total number of tool calls. Previously, a group of calls counted as one, so the summary could show fewer calls than the expanded list.">折叠会话记录时，按每组里的实际工具调用次数汇总。此前同一组内的多次调用只计一次，折叠时看到的数字会比展开后少。</dd>
+      <dt data-source-english="Local Pi">本机路径</dt>
+      <dd data-source-english="Managed Windows builds use the bundled Pi for local sessions. Settings now reject external paths that would override it. You can clear an old path. WSL remains available.">受管 Windows 版在本机运行时使用随包 Pi。旧版设置可能误存外部 Pi 路径，现在会拒绝保存这种覆盖设置，并允许清空旧值。WSL 仍可使用。</dd>
+      <dt data-source-english="Pi version">环境切换</dt>
+      <dd data-source-english="After switching WSL environments or changing the Pi path in unmanaged builds that support custom paths, About reads the current version. A late reply from the previous environment cannot replace it.">切换 WSL 环境，或在支持自定义路径的非受管版中更换 Pi 路径后，「关于」会读取当前版本。旧环境的查询即使晚到，也不会覆盖新结果。</dd>
+      <dt data-source-english="Long chats">长会话</dt>
+      <dd><span data-source-english="A synthetic long chat in 1.0.34 exposed the counting bug. We could not reproduce the automatic jump to the bottom. That scrolling behavior remains under investigation.">在 1.0.34 上用合成长会话复测时发现了计数问题。没有复现自动跳到底部的现象，滚动行为仍待验证。</span> <a href="https://github.com/ayuayue/PiDeck/issues/700">PiDeck #700 ↗</a></dd>
+      <dt data-source-english="From 1.0.34">沿用 1.0.34</dt>
+      <dd data-source-english="Check the environment from Settings → Updates. The usage panel keeps refreshing when enabled and open with a positive interval. Model imports retain separate Gemini limits, scheduled tasks distinguish queued runs from skips, and exiting cancels managed resource checks.">可在「设置 → 更新」检测环境。启用自动刷新、打开用量面板且间隔大于 0 时持续查询。导入模型会分别保留 Gemini 输入和输出上限，定时任务区分已排队与已跳过。退出时取消受管资源检查。</dd>
     </dl>
     <div class="past-notes">
       <span data-i18n="previousReleases">往期记录</span>
+      <a href="../release-notes/pai-tianqi-1.0.34.html">1.0.34</a>
       <a href="../release-notes/pai-tianqi-1.0.33.html">1.0.33</a>
       <a href="../release-notes/pai-tianqi-1.0.32.html">1.0.32</a>
       <a href="../release-notes/pi-deveagent-1.0.25.html">1.0.25</a>
@@ -158,18 +160,18 @@
 
 <section class="download-section wrap" id="download">
   <div>
-    <p class="eyebrow">派天启 1.0.34 · Windows x64</p>
+    <p class="eyebrow">派天启 1.0.35 · Windows x64</p>
     <h2 data-i18n="downloadTitle">把工作台带到桌面。</h2>
     <p data-i18n="signatureNote">安装版与便携版均未进行 Windows 代码签名。请核对对应的 SHA-256。</p>
     <p data-i18n="upgradeNote">安装或解压到新的空目录，保留旧目录与 data。账号、密钥和会话不会自动迁移。</p>
   </div>
   <div class="download-actions">
     <div class="package-links">
-      <a id="download-link" class="button primary" href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.34" data-download data-i18n="downloadAction">直接下载 ↓</a>
+      <a id="download-link" class="button primary" href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.35" data-download data-i18n="downloadAction">直接下载 ↓</a>
       <a id="setup-hash" hidden>EXE · SHA-256</a>
     </div>
     <div class="package-links">
-      <a id="portable-link" class="button secondary" href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.34" data-i18n="portable">便携版 ZIP</a>
+      <a id="portable-link" class="button secondary" href="https://github.com/deveuper/Tianqi/releases/tag/v1.0.35" data-i18n="portable">便携版 ZIP</a>
       <a id="portable-hash" hidden>ZIP · SHA-256</a>
     </div>
     <p id="download-state" class="quiet"></p>
@@ -182,7 +184,7 @@
   <div class="source-links">
     <a href="references.html#review" data-page-link="references.html#review" data-i18n="reviewTitle">派天启待审核的方案</a>
     <a href="acknowledgements.html" data-page-link="acknowledgements.html" data-source-english="Credits and licenses">完整鸣谢与许可</a>
-    <a href="https://github.com/deveuper/Tianqi/blob/v1.0.34/THIRD-PARTY-NOTICES.md">Third-party notices ↗</a>
+    <a href="https://github.com/deveuper/Tianqi/blob/v1.0.35/THIRD-PARTY-NOTICES.md">Third-party notices ↗</a>
   </div>
   <ol class="source-grid upstream-list" data-upstream-list></ol>
   <p data-i18n="creditsBoundary">本产品独立维护。参考来源不表示合作或背书。</p>

@@ -13,7 +13,7 @@
   let language = languages.find((item) => item.code === params.get("lang")) || languages[0];
   let theme = params.get("theme") === "midnight" ? "dark" : themes.includes(params.get("theme")) ? params.get("theme") : "white";
   const upstream = "https://github.com/";
-  const tianqi = upstream + "deveuper/Tianqi/blob/v1.0.34/";
+  const tianqi = upstream + "deveuper/Tianqi/blob/v1.0.35/";
   const sources = [
     ["Pi", "earendil-works/pi", "独立运行时", "Runtime",
       "派天启随包提供官方 Pi 1.7.0。桌面通过标准输入输出 RPC 连接 CLI，沿用 Pi 的会话和扩展加载机制。",
@@ -79,12 +79,12 @@
   ];
   const reviews = [
     ["退出超时与交接摘要", "Exit timeouts and handoff summaries",
-      "继续对照 T3 Code 的外部进程超时处理，以及 Orca 截取交接摘要时保留完整字符的方式。派天启本次退出修复只针对受管资源的上游检查。",
-      "Review T3 Code’s external process timeouts and Orca’s treatment of whole characters in shortened handoffs. The current exit fix only covers managed resource checks.",
+      "继续对照 T3 Code 的外部进程超时处理，以及 Orca 截取交接摘要时保留完整字符的方式。派天启 1.0.34 的退出修复只针对受管资源的上游检查。",
+      "Review T3 Code’s external process timeouts and Orca’s treatment of whole characters in shortened handoffs. The exit fix in 1.0.34 only covers managed resource checks.",
       [["T3 Code", "pingdotgg/t3code/commit/e9eb84cf3f13db00f561a56f9357ffc31bfbaef4"], ["Orca", "stablyai/orca/commit/6ae52ecda2212ce629c5a3acc152734cf39b07fd"]]],
     ["官方 Pi 与 PiDeck", "Official Pi and PiDeck",
-      "检查重试或压缩后如何判断整轮结束，等待超时是否会误增派工。继续验证超大历史分页与共享目录刷新后的权限。",
-      "Check final state after retries or compaction, spurious dispatches after wait timeouts, very large history pages and permissions after shared-directory refresh.",
+      "检查重试或压缩后如何判断整轮结束，等待超时是否会误增派工。继续验证超大历史分页与共享目录刷新后的权限。参照 PiDeck #700 在 1.0.34 测试合成长会话时发现了工具计数偏低，未复现自动跳底。1.0.35 修正了工具计数，滚动问题仍需更多样本。",
+      "Check final state after retries or compaction, spurious dispatches after wait timeouts, very large history pages and permissions after shared-directory refresh. Our synthetic chat based on PiDeck #700 exposed an undercount in 1.0.34, without reproducing the jump to the bottom. Version 1.0.35 corrects the count. Scrolling needs more testing.",
       [["Pi RPC", "earendil-works/pi/blob/23b38e60d3506a7fefc2b31db65e680f4d7a8350/packages/coding-agent/docs/rpc.md#L58-L69"], ["PiDeck #703", "ayuayue/PiDeck/pull/703"], ["#700", "ayuayue/PiDeck/issues/700"], ["nsgo", "ayuayue/PiDeck/blob/58559df86e7f50c658e84e36e96bab87d767f066/internal/workbench/session_refresh_test.go"]]],
     ["Boss 跨工具恢复", "Boss across tools",
       "外部 CLI 刚接收任务就断电时，重试能否找回原收据并避免重复执行？恢复后还要核对交接结果和用量是否只出现一次。",
