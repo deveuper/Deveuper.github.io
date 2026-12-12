@@ -1488,3 +1488,142 @@ window.PI_DEVEAGENT_LOCALES = {
     }
   ]
 };
+
+{
+  const keys = [
+    "bossExplore", "bossTitle", "bossIntro", "bossDownload",
+    "bossPrepare", "bossHandoff", "bossReview", "bossPrepareBody", "bossHandoffBody", "bossReviewBody"
+  ];
+  const translations = {
+    "zh-CN": [
+      "探索 Boss 协作 ↓", "把任务交给你常用的编程助手。",
+      "Boss 是随派天启提供的 Pi 扩展。在当前对话挑选要交接的任务和上下文，交给本机的编程助手，再回到这里看进度和结果。", "下载派天启 ↓",
+      "准备", "交接", "回看",
+      "安装所选 CLI，使用各自的账户登录或配置 API，再在当前对话开启 Boss。",
+      "指定助手和任务。交接范围是你明确选择的内容，各助手保留自己的账户和会话历史。",
+      "在当前对话查看返回结果。CLI 提供缓存用量时，界面按来源展示。"
+    ],
+    en: [
+      "Explore Boss ↓", "Hand off tasks to the coding assistants you use.",
+      "Boss is a Pi extension bundled with Pai Tianqi. Choose a task and the context to share from your current conversation, hand them off to a local coding assistant, and track progress and results in one place.", "Download Pai Tianqi ↓",
+      "Set up", "Hand off", "Review",
+      "Install your chosen CLI and sign in with its account or configure its API. Then turn on Boss in the current conversation.",
+      "Choose an assistant and a task. Each handoff sends the context you select. Assistants keep their own accounts and session history.",
+      "Read returned results in the current conversation. When a CLI reports cache usage, the workspace shows it by source."
+    ],
+    "zh-TW": [
+      "探索 Boss 協作 ↓", "把任務交給你常用的程式助理。",
+      "Boss 是派天啟隨附的 Pi 擴充功能。在目前對話挑選要交接的任務和脈絡，交給本機的程式助理，再回到這裡查看進度與結果。", "下載派天啟 ↓",
+      "準備", "交接", "回顧",
+      "安裝所選 CLI，使用各自的帳號登入或設定 API，再於目前的對話開啟 Boss。",
+      "指定助理及任務。交接範圍是你明確選擇的內容，各助理保留自己的帳號與對話記錄。",
+      "在目前對話查看回傳結果。CLI 提供快取用量時，介面會依來源顯示。"
+    ],
+    ja: [
+      "Boss の連携を見る ↓", "使い慣れたコーディングアシスタントに作業を引き継ぐ。",
+      "Boss は派天啓に同梱される Pi 拡張機能です。現在の会話でタスクと共有する文脈を選び、ローカルのアシスタントに渡して進捗と結果を確認できます。", "派天啓をダウンロード ↓",
+      "準備", "引き継ぎ", "確認",
+      "使用する CLI をインストールし、個別のアカウントでログインするか API を設定します。その後、現在の会話で Boss を有効にします。",
+      "アシスタントとタスクを指定します。選んだ文脈を引き継ぎ、各アシスタントのアカウントとセッション履歴は個別に管理されます。",
+      "現在の会話で結果を確認できます。CLI がキャッシュ使用量を報告する場合は、情報源ごとに表示します。"
+    ],
+    ko: [
+      "Boss 협업 살펴보기 ↓", "익숙한 코딩 도우미에게 작업을 넘기세요.",
+      "Boss는 派天启에 포함된 Pi 확장 기능입니다. 현재 대화에서 작업과 공유할 맥락을 선택해 로컬 코딩 도우미에게 넘기고, 진행 상태와 결과를 확인하세요.", "派天启 다운로드 ↓",
+      "준비", "인계", "확인",
+      "사용할 CLI를 설치하고 각 계정으로 로그인하거나 API를 설정한 다음 현재 대화에서 Boss를 켜세요.",
+      "도우미와 작업을 선택하세요. 선택한 맥락만 인계되며 각 도우미는 자체 계정과 세션 기록을 유지합니다.",
+      "현재 대화에서 반환된 결과를 확인하세요. CLI가 캐시 사용량을 제공하면 출처별로 표시됩니다."
+    ],
+    fr: [
+      "Découvrir Boss ↓", "Confiez des tâches à vos assistants de programmation habituels.",
+      "Boss est une extension Pi fournie avec Pai Tianqi. Depuis la conversation en cours, choisissez une tâche et le contexte à transmettre à un assistant local, puis suivez sa progression et ses résultats.", "Télécharger Pai Tianqi ↓",
+      "Configurer", "Transmettre", "Consulter",
+      "Installez la CLI choisie, connectez-vous à son compte ou configurez son API. Activez ensuite Boss dans la conversation en cours.",
+      "Sélectionnez un assistant et une tâche. Le contexte choisi est transmis, et chaque assistant conserve son compte et son historique de session.",
+      "Consultez le résultat dans la conversation en cours. Les données de cache communiquées par les CLI sont affichées par source."
+    ],
+    de: [
+      "Boss kennenlernen ↓", "Aufgaben an Ihre vertrauten Programmierassistenten übergeben.",
+      "Boss ist eine mit Pai Tianqi gelieferte Pi-Erweiterung. Wählen Sie im aktuellen Gespräch eine Aufgabe und den Kontext für den lokalen Assistenten aus. Fortschritt und Ergebnisse sehen Sie im selben Gespräch.", "Pai Tianqi herunterladen ↓",
+      "Einrichten", "Übergeben", "Ansehen",
+      "Installieren Sie die gewünschte CLI und melden Sie sich mit deren Konto an oder richten Sie ihre API ein. Aktivieren Sie dann Boss im aktuellen Gespräch.",
+      "Wählen Sie einen Assistenten und eine Aufgabe. Übergeben wird der gewählte Kontext. Jeder Assistent behält sein eigenes Konto und seinen Sitzungsverlauf.",
+      "Sehen Sie sich die Ergebnisse im aktuellen Gespräch an. Meldet eine CLI die Cache-Nutzung, wird sie nach Quelle angezeigt."
+    ],
+    es: [
+      "Descubre Boss ↓", "Delega tareas en tus asistentes de programación habituales.",
+      "Boss es una extensión de Pi incluida con Pai Tianqi. Elige en la conversación actual la tarea y el contexto que deseas enviar a un asistente local y consulta aquí su progreso y sus resultados.", "Descargar Pai Tianqi ↓",
+      "Preparar", "Delegar", "Revisar",
+      "Instala la CLI elegida e inicia sesión con su cuenta o configura su API. Después, activa Boss en la conversación actual.",
+      "Elige un asistente y una tarea. Se envía el contexto seleccionado y cada asistente conserva su propia cuenta y su historial de sesiones.",
+      "Consulta los resultados en la conversación actual. El uso de caché que notifique cada CLI se muestra según su origen."
+    ],
+    pt: [
+      "Explore o Boss ↓", "Delegue tarefas aos assistentes de programação que você usa.",
+      "Boss é uma extensão do Pi incluída no Pai Tianqi. Escolha na conversa atual a tarefa e o contexto a enviar a um assistente local e acompanhe aqui o progresso e os resultados.", "Baixar Pai Tianqi ↓",
+      "Configurar", "Delegar", "Revisar",
+      "Instale a CLI escolhida, entre com sua conta ou configure a API. Depois, ative o Boss na conversa atual.",
+      "Escolha um assistente e uma tarefa. O contexto selecionado é enviado e cada assistente mantém sua própria conta e seu histórico de sessão.",
+      "Confira os resultados na conversa atual. Quando a CLI informar o uso de cache, os dados serão exibidos por origem."
+    ],
+    it: [
+      "Scopri Boss ↓", "Affida le attività agli assistenti di programmazione che usi.",
+      "Boss è un’estensione Pi inclusa in Pai Tianqi. Nella conversazione corrente scegli un’attività e il contesto da inviare a un assistente locale, poi segui qui l’avanzamento e i risultati.", "Scarica Pai Tianqi ↓",
+      "Configura", "Delega", "Rivedi",
+      "Installa la CLI scelta, accedi con il suo account o configura la sua API. Poi attiva Boss nella conversazione corrente.",
+      "Scegli un assistente e un’attività. Viene condiviso il contesto selezionato e ogni assistente conserva il proprio account e la propria cronologia.",
+      "Consulta i risultati nella conversazione corrente. I dati sull’uso della cache segnalati dalle CLI vengono mostrati per fonte."
+    ],
+    ru: [
+      "Знакомство с Boss ↓", "Передавайте задачи привычным помощникам по программированию.",
+      "Boss — расширение Pi в комплекте Pai Tianqi. Выберите в текущем разговоре задачу и контекст для локального помощника. Ход работы и результаты видны в том же разговоре.", "Скачать Pai Tianqi ↓",
+      "Настройка", "Передача", "Результаты",
+      "Установите нужную CLI, войдите в её аккаунт или настройте API. Затем включите Boss в текущем разговоре.",
+      "Выберите помощника и задачу. Передаётся выбранный контекст, а у каждого помощника остаются собственные аккаунт и история сеансов.",
+      "Просматривайте результаты в текущем разговоре. Если CLI сообщает об использовании кеша, данные отображаются по источникам."
+    ],
+    ar: [
+      "استكشف Boss ↓", "سلّم المهام إلى مساعدي البرمجة الذين تستخدمهم.",
+      "Boss إضافة لـ Pi مرفقة مع Pai Tianqi. اختر من المحادثة الحالية المهمة والسياق الذي تريد مشاركته مع مساعد برمجة محلي، ثم تابع تقدّم العمل ونتائجه هنا.", "تنزيل Pai Tianqi ↓",
+      "الإعداد", "التسليم", "المراجعة",
+      "ثبّت واجهة سطر الأوامر المختارة وسجّل الدخول بحسابها أو اضبط واجهة API الخاصة بها، ثم شغّل Boss في المحادثة الحالية.",
+      "اختر مساعدًا ومهمة. يُرسل السياق الذي تحدّده، ويحتفظ كل مساعد بحسابه وسجل جلساته.",
+      "اطّلع على النتائج في المحادثة الحالية. عند توفّر بيانات استخدام ذاكرة التخزين المؤقت من واجهة سطر الأوامر، تُعرض حسب مصدرها."
+    ],
+    hi: [
+      "Boss के बारे में जानें ↓", "अपने पसंदीदा कोडिंग सहायकों को काम सौंपें।",
+      "Boss, Pai Tianqi के साथ मिलने वाला Pi एक्सटेंशन है। मौजूदा बातचीत से काम और साझा करने वाला संदर्भ चुनें, उसे स्थानीय कोडिंग सहायक को सौंपें और यहीं प्रगति व परिणाम देखें।", "Pai Tianqi डाउनलोड करें ↓",
+      "सेटअप", "काम सौंपें", "समीक्षा",
+      "अपनी चुनी हुई CLI इंस्टॉल करें और उसके खाते में साइन इन करें या उसका API सेट करें। फिर मौजूदा बातचीत में Boss चालू करें।",
+      "एक सहायक और काम चुनें। चुना हुआ संदर्भ भेजा जाता है और हर सहायक अपना खाता और सत्र इतिहास रखता है।",
+      "मौजूदा बातचीत में परिणाम देखें। CLI से कैश उपयोग की जानकारी मिलने पर वह उसके स्रोत के साथ दिखाई जाती है।"
+    ],
+    id: [
+      "Jelajahi Boss ↓", "Delegasikan tugas ke asisten pemrograman yang Anda gunakan.",
+      "Boss adalah ekstensi Pi yang disertakan dengan Pai Tianqi. Pilih tugas dan konteks dari percakapan saat ini, delegasikan ke asisten lokal, lalu pantau progres dan hasilnya di sini.", "Unduh Pai Tianqi ↓",
+      "Siapkan", "Delegasikan", "Tinjau",
+      "Instal CLI pilihan Anda dan masuk ke akunnya atau konfigurasikan API-nya. Kemudian aktifkan Boss di percakapan saat ini.",
+      "Pilih asisten dan tugas. Konteks yang dipilih akan dikirim, sementara tiap asisten tetap memakai akun dan riwayat sesinya sendiri.",
+      "Lihat hasilnya di percakapan saat ini. Jika CLI melaporkan penggunaan cache, data ditampilkan menurut sumbernya."
+    ],
+    vi: [
+      "Khám phá Boss ↓", "Giao việc cho trợ lý lập trình bạn thường dùng.",
+      "Boss là tiện ích mở rộng Pi đi kèm Pai Tianqi. Chọn nhiệm vụ và ngữ cảnh từ cuộc trò chuyện hiện tại, chuyển cho trợ lý trên máy rồi theo dõi tiến độ và kết quả ngay tại đây.", "Tải Pai Tianqi ↓",
+      "Chuẩn bị", "Bàn giao", "Xem lại",
+      "Cài CLI đã chọn, đăng nhập bằng tài khoản tương ứng hoặc cấu hình API của CLI đó. Sau đó bật Boss trong cuộc trò chuyện hiện tại.",
+      "Chọn trợ lý và nhiệm vụ. Ngữ cảnh bạn chọn sẽ được chuyển đi, còn mỗi trợ lý giữ tài khoản và lịch sử phiên riêng.",
+      "Xem kết quả trong cuộc trò chuyện hiện tại. Khi CLI cung cấp dữ liệu sử dụng bộ nhớ đệm, thông tin được hiển thị theo nguồn."
+    ]
+  };
+  const locales = window.PI_DEVEAGENT_LOCALES;
+  const preview = {
+    "zh-CN": ["查看交接面板", "关闭"], en: ["View handoff panel", "Close"], "zh-TW": ["查看交接面板", "關閉"],
+    ja: ["引き継ぎパネルを見る", "閉じる"], ko: ["인계 패널 보기", "닫기"], fr: ["Voir le panneau de transfert", "Fermer"],
+    de: ["Übergabefenster ansehen", "Schließen"], es: ["Ver panel de transferencia", "Cerrar"], pt: ["Ver painel de transferência", "Fechar"],
+    it: ["Vedi il pannello di passaggio", "Chiudi"], ru: ["Панель передачи задач", "Закрыть"], ar: ["عرض لوحة تسليم المهام", "إغلاق"],
+    hi: ["कार्य हस्तांतरण पैनल देखें", "बंद करें"], id: ["Lihat panel serah terima", "Tutup"], vi: ["Xem bảng bàn giao", "Đóng"]
+  };
+  locales.keys.push(...keys, "bossPreview", "bossClose");
+  for (const language of locales.languages) language.text.push(...translations[language.code], ...preview[language.code]);
+}

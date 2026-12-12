@@ -149,7 +149,7 @@
   const downloadUrl = proposedDownload && product.publicDownloadVerified === true
     && /^https:\/\/github\.com\/deveuper\/(?:Tianqi|Deveuper\.github\.io)\/releases\/download\//.test(proposedDownload)
     ? proposedDownload : undefined;
-  const releasePage = publishedUrl(product.releasesUrl) || "https://github.com/deveuper/Deveuper.github.io/releases";
+  const releasePage = publishedUrl(product.releasesUrl) || "https://github.com/deveuper/Tianqi/releases/latest";
   for (const download of document.querySelectorAll("[data-download]")) download.href = downloadUrl || releasePage;
   const repositoryUrl = publishedUrl(product.repositoryUrl);
   if (repositoryUrl) for (const link of document.querySelectorAll("[data-repository]")) link.href = repositoryUrl;
@@ -169,6 +169,59 @@
   for (const button of previewButtons) button.addEventListener("click", () => setPreview(button.dataset.previewChoice));
   setLanguage(language);
   setTheme(theme);
+
+  const bossDemo = document.querySelector("[data-boss-demo]");
+  if (bossDemo) {
+    const previewLink = document.querySelector("#boss-preview");
+    const previewDialog = document.querySelector("#boss-dialog");
+    if (previewLink && previewDialog?.showModal) {
+      previewLink.setAttribute("aria-haspopup", "dialog");
+      previewLink.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        previewDialog.showModal();
+      });
+      previewDialog.addEventListener("click", (event) => {
+        if (event.target === previewDialog) previewDialog.close();
+      });
+    }
+    const tabList = bossDemo.querySelector(".boss-steps");
+    const tabs = [...tabList.querySelectorAll("[data-boss-step]")];
+    const panels = [...bossDemo.querySelectorAll("[data-boss-panel]")];
+    tabList.setAttribute("role", "tablist");
+    for (const [index, tab] of tabs.entries()) {
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panels[index].id);
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      panels[index].tabIndex = 0;
+    }
+    function selectBossStep(index) {
+      bossDemo.dataset.bossStage = tabs[index].dataset.bossStep;
+      for (const [i, tab] of tabs.entries()) {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      }
+    }
+    tabList.addEventListener("click", (event) => {
+      const index = tabs.indexOf(event.target.closest("[data-boss-step]"));
+      if (index >= 0) selectBossStep(index);
+    });
+    tabList.addEventListener("keydown", (event) => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      const direction = document.documentElement.dir === "rtl" ? -1 : 1;
+      const moves = { ArrowLeft: index - direction, ArrowRight: index + direction, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      const next = (moves[event.key] + tabs.length) % tabs.length;
+      selectBossStep(next);
+      tabs[next].focus();
+    });
+    selectBossStep(0);
+    tabList.hidden = false;
+  }
 
   // Progressive enhancement: no observer, no JavaScript, or reduced motion keeps all content visible.
   let observer;
