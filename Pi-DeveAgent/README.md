@@ -1,6 +1,6 @@
 # 派天启 · 产品网站
 
-[打开官网](https://deveuper.github.io/Pi-DeveAgent/) · [1.0.33 更新说明](../release-notes/pai-tianqi-1.0.33.md) · [Windows 安装包和便携版](https://github.com/deveuper/Tianqi/releases/tag/v1.0.33) · [桌面与扩展源码](https://github.com/deveuper/Tianqi)
+[打开官网](https://deveuper.github.io/Pi-DeveAgent/) · [1.0.34 更新说明](../release-notes/pai-tianqi-1.0.34.md) · [1.0.33 更新说明](../release-notes/pai-tianqi-1.0.33.md) · [Windows 安装包和便携版](https://github.com/deveuper/Tianqi/releases/tag/v1.0.34) · [桌面与扩展源码](https://github.com/deveuper/Tianqi)
 
 Windows 程序未签名。核对相应的 SHA-256，再安装或解压到新空目录。请保留旧目录和其中的 data，新版不会自动迁移账号、密钥或会话。
 

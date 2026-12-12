@@ -13,16 +13,17 @@
   let language = languages.find((item) => item.code === params.get("lang")) || languages[0];
   let theme = params.get("theme") === "midnight" ? "dark" : themes.includes(params.get("theme")) ? params.get("theme") : "white";
   const upstream = "https://github.com/";
-  const tianqi = upstream + "deveuper/Tianqi/blob/v1.0.33/";
+  const tianqi = upstream + "deveuper/Tianqi/blob/v1.0.34/";
   const sources = [
     ["Pi", "earendil-works/pi", "独立运行时", "Runtime",
       "派天启随包提供官方 Pi 1.7.0。桌面通过标准输入输出 RPC 连接 CLI，沿用 Pi 的会话和扩展加载机制。",
       "Pai Tianqi ships official Pi 1.7.0 independently. The desktop connects over stdio RPC and uses Pi sessions and extension loading.",
       [["1.7.0", "releases/tag/v1.7.0"], ["main", "tree/main"], ["stable", "tree/stable"]]],
     ["PiDeck", "ayuayue/PiDeck", "桌面源码基础", "Desktop source",
-      "桌面壳从 PiDeck v0.7.7 发展而来，沿用侧栏、会话、文件与设置界面。参照后续修复处理长消息乱序、旧会话写入和过期的消息窗口。",
-      "The shell derives from PiDeck v0.7.7, including the sidebar, sessions, files and settings UI. Later fixes informed event ordering, session repair and stale message windows.",
-      [["#702", "pull/702"], ["#698", "pull/698"], ["#691", "pull/691"], ["main", "tree/main"], ["dev", "tree/dev"], ["nsgo", "tree/nsgo"]]],
+      "桌面壳从 PiDeck v0.7.7 发展而来，沿用侧栏、会话、文件与设置界面。在此前的会话修复基础上，1.0.34 参考 dev 分支的用量刷新、模型上限解析和定时任务反馈。",
+      "The shell derives from PiDeck v0.7.7, including the sidebar, sessions, files and settings UI. Following earlier session fixes, 1.0.34 draws on usage polling, model limit parsing and task feedback from dev.",
+      [["8f17e78", "commit/8f17e7889c9cce98df27147b668ec92c62674b8e"], ["2802899", "commit/2802899c0f26bcc2514d62cdf83bedc992d7c50b"], ["ad5b8f2", "commit/ad5b8f254b505c0809020f15a5e1c3c3a38b5484"],
+       ["#702", "pull/702"], ["#698", "pull/698"], ["#691", "pull/691"], ["main", "tree/main"], ["dev", "tree/dev"], ["nsgo", "tree/nsgo"]]],
     ["pi-subagents", "nicobailon/pi-subagents", "子任务运行时", "Subagent runtime",
       "随包使用 0.72.1 并适配后台启动与依赖检查。派天启的协作扩展在此基础上提供 Boss 和 MoA。",
       "The bundled 0.72.1 runtime has compatibility changes for background launches and dependency checks. The local extension provides Boss and MoA.",
@@ -77,6 +78,10 @@
       [["engine.ts", "blob/933e9fa38c4e63d74acb7ebf0d3d2f80ae246234/src/main/moa/engine.ts#L64-L157"]]]
   ];
   const reviews = [
+    ["退出超时与交接摘要", "Exit timeouts and handoff summaries",
+      "继续对照 T3 Code 的外部进程超时处理，以及 Orca 截取交接摘要时保留完整字符的方式。派天启本次退出修复只针对受管资源的上游检查。",
+      "Review T3 Code’s external process timeouts and Orca’s treatment of whole characters in shortened handoffs. The current exit fix only covers managed resource checks.",
+      [["T3 Code", "pingdotgg/t3code/commit/e9eb84cf3f13db00f561a56f9357ffc31bfbaef4"], ["Orca", "stablyai/orca/commit/6ae52ecda2212ce629c5a3acc152734cf39b07fd"]]],
     ["官方 Pi 与 PiDeck", "Official Pi and PiDeck",
       "检查重试或压缩后如何判断整轮结束，等待超时是否会误增派工。继续验证超大历史分页与共享目录刷新后的权限。",
       "Check final state after retries or compaction, spurious dispatches after wait timeouts, very large history pages and permissions after shared-directory refresh.",

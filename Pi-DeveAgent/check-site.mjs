@@ -38,7 +38,7 @@ assert.equal([...html.matchAll(/<article><span class="feature-symbol"/g)].length
 for (const key of ["computerTitle", "memoryTitle", "localTitle", "lightweightTitle", "coreBody", "workbenchBody", "ecosystemBody"]) assert.ok(html.includes(`data-i18n="${key}"`));
 vm.runInNewContext(read("product.js"), sandbox);
 const product = sandbox.window.PI_DEVEAGENT_PRODUCT;
-const version = "1.0.33";
+const version = "1.0.34";
 const assets = `https://github.com/deveuper/Tianqi/releases/download/v${version}/Pai-Tianqi-${version}-win-x64`;
 assert.equal(product.downloadUrl, assets + "-Setup.exe");
 assert.equal(product.portableUrl, assets + ".zip");
@@ -55,12 +55,20 @@ for (const id of ["release", "download", "setup-hash", "portable-link", "portabl
 }
 assert.ok(html.indexOf('id="upstream"') > html.indexOf('id="download"'));
 const notes = [...html.matchAll(/href="((?:\.\.\/release-notes\/|releases\/)[\w.-]+)\.html"/g)];
-assert.ok(notes.length >= 7);
+assert.ok(notes.length >= 8);
+assert.ok(notes.some(([, note]) => note.endsWith("pai-tianqi-1.0.33")));
+assert.ok(notes[0][1].endsWith("pai-tianqi-" + version));
+const currentNotes = read(notes[0][1] + ".md");
+for (const term of ["尚未检测", "Gemini", "max_completion_tokens", "input_token_limit", "output_token_limit", "已跳过", "未签名"]) {
+  assert.ok(currentNotes.includes(term), term);
+}
 for (const [, note] of notes) assert.ok(read(note + ".md").length, note);
 const { announcements } = JSON.parse(read("announcements.json"));
 assert.equal(announcements[0].id, "deve-release-" + version.replaceAll(".", "-"));
 assert.ok(announcements[0].body.includes("https://github.com/deveuper/Tianqi/releases/tag/v" + version));
 assert.ok(announcements[0].body.includes("未签名"));
 assert.ok(announcements.some(entry => entry.id === "deve-release-1-0-32"));
+assert.ok(announcements.some(entry => entry.id === "deve-release-1-0-33"));
+assert.ok(Date.parse(announcements[0].publishedAt) < Date.parse(announcements[0].effectiveUntil));
 assert.equal(new Set(announcements.map(entry => entry.id)).size, announcements.length);
 console.log(`Website checks passed for ${version}: 15 languages, 12 previews, 8 capabilities, ${notes.length} release notes, package URLs, credits and announcements.`);

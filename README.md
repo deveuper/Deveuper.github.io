@@ -2,13 +2,15 @@
 
 软件介绍、下载与使用资料的统一入口。
 
-## 派天启 1.0.33 · Windows x64
+## 派天启 1.0.34 · Windows x64
 
 [打开产品主页](https://deveuper.github.io/Pi-DeveAgent/) · [安装版、便携版与 SHA-256](https://deveuper.github.io/Pi-DeveAgent/#download) · [版本记录](https://deveuper.github.io/Pi-DeveAgent/#release) · [开源代码](https://github.com/deveuper/Tianqi)
 
 独立的 Pi 桌面工作台。用 Boss 把任务交给已配置的编程助手，再交给 MoA 小组复核。支持本地模型、语音输入、Skill、插件和 MCP。
 
-**[本版更新](https://deveuper.github.io/release-notes/pai-tianqi-1.0.33.html)**　可从设置打开派天启发行页，受管内置扩展和技能新增覆盖保护，修复离线语音误转写全零录音的问题。Windows 版本未签名，请核对校验文件，安装或解压到新空目录。请保留旧目录和其中的 data，新目录不会自动迁移资料。
+**[1.0.34 更新说明](https://deveuper.github.io/release-notes/pai-tianqi-1.0.34.html)**　更新页可一键检测环境，用量面板可按设置持续刷新。导入模型时支持更多上限字段，定时任务会区分排队与跳过。退出时会取消内置资源的只读检查，减少等待。[查看 1.0.33 说明](https://deveuper.github.io/release-notes/pai-tianqi-1.0.33.html)
+
+**Windows 程序未签名。** 请核对相应的 SHA-256，安装或解压到新空目录。保留旧目录和其中的 data，新目录不会自动迁移资料。
 
 桌面基于 [ayuayue/PiDeck](https://github.com/ayuayue/PiDeck)，使用独立的 [官方 Pi](https://github.com/earendil-works/pi)。[鸣谢与参考来源](https://deveuper.github.io/Pi-DeveAgent/references.html) · [派天启待审核的方案](https://deveuper.github.io/Pi-DeveAgent/references.html#review)
 
