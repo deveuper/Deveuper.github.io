@@ -1,8 +1,9 @@
-// The homepage deliberately has no version labels. Root release audit supplies download metadata.
+// Verify the release and all four attachments before publishing direct downloads.
 window.PI_DEVEAGENT_PRODUCT = {
-  localReleaseAvailable: true,
+  localReleaseAvailable: false,
   publicDownloadVerified: true,
-  downloadUrl: "https://github.com/deveuper/Tianqi/releases/download/v1.0.32/Pai-Tianqi-1.0.32-win-x64-Setup.exe",
+  downloadUrl: "https://github.com/deveuper/Tianqi/releases/download/v1.0.33/Pai-Tianqi-1.0.33-win-x64-Setup.exe",
+  portableUrl: "https://github.com/deveuper/Tianqi/releases/download/v1.0.33/Pai-Tianqi-1.0.33-win-x64.zip",
   releasesUrl: "https://github.com/deveuper/Tianqi/releases",
   repositoryUrl: "https://github.com/deveuper/Tianqi",
   sourceRepositoryUrl: "https://github.com/deveuper/Tianqi",
